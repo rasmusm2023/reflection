@@ -19,10 +19,19 @@ struct AddEntryView: View {
                     .padding(Theme.padding)
                     .focused($isFocused)
             }
-            .navigationTitle("New entry")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Theme.background, for: .navigationBar)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    VStack(alignment: .center, spacing: 2) {
+                        Text("New entry")
+                            .font(.headline)
+                        Text(Date(), style: .date)
+                            .font(.subheadline)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
                         dismiss()

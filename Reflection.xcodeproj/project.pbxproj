@@ -16,6 +16,17 @@
 		A1000000000000000000000D /* EntryRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000E /* EntryRowView.swift */; };
 		A1000000000000000000000F /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* EntryDetailView.swift */; };
 		A10000000000000000000011 /* AddEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* AddEntryView.swift */; };
+		A10000000000000000000033 /* EditEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000034 /* EditEntryView.swift */; };
+		A10000000000000000000035 /* SyncState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000036 /* SyncState.swift */; };
+		A10000000000000000000037 /* SyncProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000038 /* SyncProvider.swift */; };
+		A1000000000000000000003B /* MigrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003C /* MigrationService.swift */; };
+		A1000000000000000000003D /* FirebaseSyncProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000003E /* FirebaseSyncProvider.swift */; };
+		A1000000000000000000003F /* CloudKitSyncProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000040 /* CloudKitSyncProvider.swift */; };
+		A10000000000000000000042 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000043 /* AuthService.swift */; };
+		A10000000000000000000044 /* FirebaseAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000045 /* FirebaseAuthService.swift */; };
+		A10000000000000000000046 /* CloudSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000047 /* CloudSettingsView.swift */; };
+		A10000000000000000000049 /* BackendError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004A /* BackendError.swift */; };
+		A1000000000000000000004B /* BackendModeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004C /* BackendModeManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -29,6 +40,17 @@
 		A10000000000000000000010 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
 		A10000000000000000000012 /* AddEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEntryView.swift; sourceTree = "<group>"; };
 		A10000000000000000000013 /* Reflection.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Reflection.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000034 /* EditEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditEntryView.swift; sourceTree = "<group>"; };
+		A10000000000000000000036 /* SyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncState.swift; sourceTree = "<group>"; };
+		A10000000000000000000038 /* SyncProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncProvider.swift; sourceTree = "<group>"; };
+		A1000000000000000000003C /* MigrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MigrationService.swift; sourceTree = "<group>"; };
+		A1000000000000000000003E /* FirebaseSyncProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSyncProvider.swift; sourceTree = "<group>"; };
+		A10000000000000000000040 /* CloudKitSyncProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitSyncProvider.swift; sourceTree = "<group>"; };
+		A10000000000000000000043 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		A10000000000000000000045 /* FirebaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseAuthService.swift; sourceTree = "<group>"; };
+		A10000000000000000000047 /* CloudSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSettingsView.swift; sourceTree = "<group>"; };
+		A1000000000000000000004A /* BackendError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendError.swift; sourceTree = "<group>"; };
+		A1000000000000000000004C /* BackendModeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendModeManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -57,6 +79,8 @@
 				A10000000000000000000004 /* ContentView.swift */,
 				A1000000000000000000000C /* Theme.swift */,
 				A1000000000000000000001B /* Models */,
+				A10000000000000000000048 /* Auth */,
+				A10000000000000000000041 /* Sync */,
 				A1000000000000000000001C /* Views */,
 				A10000000000000000000006 /* Assets.xcassets */,
 			);
@@ -86,8 +110,33 @@
 				A1000000000000000000000E /* EntryRowView.swift */,
 				A10000000000000000000010 /* EntryDetailView.swift */,
 				A10000000000000000000012 /* AddEntryView.swift */,
+				A10000000000000000000034 /* EditEntryView.swift */,
+				A10000000000000000000047 /* CloudSettingsView.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000041 /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000036 /* SyncState.swift */,
+				A10000000000000000000038 /* SyncProvider.swift */,
+				A1000000000000000000004A /* BackendError.swift */,
+				A1000000000000000000004C /* BackendModeManager.swift */,
+				A1000000000000000000003C /* MigrationService.swift */,
+				A1000000000000000000003E /* FirebaseSyncProvider.swift */,
+				A10000000000000000000040 /* CloudKitSyncProvider.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000048 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000043 /* AuthService.swift */,
+				A10000000000000000000045 /* FirebaseAuthService.swift */,
+			);
+			path = Auth;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -118,7 +167,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1500;
-				LastUpgradeCheck = 1500;
+				LastUpgradeCheck = 2620;
 				TargetAttributes = {
 					A10000000000000000000023 = {
 						CreatedOnToolsVersion = 15.0;
@@ -134,6 +183,9 @@
 				Base,
 			);
 			mainGroup = A10000000000000000000015;
+			packageReferences = (
+				3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = A10000000000000000000017 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -167,6 +219,17 @@
 				A1000000000000000000000D /* EntryRowView.swift in Sources */,
 				A1000000000000000000000F /* EntryDetailView.swift in Sources */,
 				A10000000000000000000011 /* AddEntryView.swift in Sources */,
+				A10000000000000000000033 /* EditEntryView.swift in Sources */,
+				A10000000000000000000035 /* SyncState.swift in Sources */,
+				A10000000000000000000037 /* SyncProvider.swift in Sources */,
+				A10000000000000000000049 /* BackendError.swift in Sources */,
+				A1000000000000000000004B /* BackendModeManager.swift in Sources */,
+				A1000000000000000000003B /* MigrationService.swift in Sources */,
+				A1000000000000000000003D /* FirebaseSyncProvider.swift in Sources */,
+				A1000000000000000000003F /* CloudKitSyncProvider.swift in Sources */,
+				A10000000000000000000042 /* AuthService.swift in Sources */,
+				A10000000000000000000044 /* FirebaseAuthService.swift in Sources */,
+				A10000000000000000000046 /* CloudSettingsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -207,6 +270,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -229,6 +293,7 @@
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -268,6 +333,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -283,6 +349,7 @@
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -294,6 +361,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -324,6 +392,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -369,6 +438,17 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 	};
 	rootObject = A10000000000000000000027 /* Project object */;
 }
