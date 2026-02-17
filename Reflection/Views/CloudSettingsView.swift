@@ -50,7 +50,8 @@ struct CloudSettingsView: View {
                                 }
                             } else {
                                 Button("Sign in with Google") {
-                                    Task {
+                                    backendManager.lastError = nil
+                                    Task { @MainActor in
                                         do {
                                             try await FirebaseAuthService.shared.signInWithGoogle()
                                             await backendManager.enableFirebase()
@@ -60,6 +61,7 @@ struct CloudSettingsView: View {
                                     }
                                 }
                                 .foregroundStyle(Theme.accent)
+                                .buttonStyle(.borderless)
                             }
                         }
                     }

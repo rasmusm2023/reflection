@@ -8,7 +8,7 @@ enum BackendError: Equatable {
     case googleSignInCancelled
     case network(String)
     case server(String)
-    case unknown
+    case unknown(String?)
 
     var userMessage: String {
         switch self {
@@ -17,34 +17,40 @@ enum BackendError: Equatable {
         case .googleSignInCancelled: return "Google sign-in cancelled"
         case .network(let msg): return msg.isEmpty ? "Network error" : msg
         case .server(let msg): return msg.isEmpty ? "Server error" : msg
-        case .unknown: return "Something went wrong"
+        case .unknown(let msg): return (msg?.isEmpty == false) ? msg! : "Something went wrong"
         }
     }
 
     static func from(_ error: Error) -> BackendError {
         let ns = error as NSError
-        // Google Sign-In cancelled: domain com.google.GIDSignIn, code -5
-        if ns.domain == "com.google.GIDSignIn" && ns.code == -5 {
-            return .googleSignInCancelled
+        let desc = ns.localizedDescription
+        // Google Sign-In: domain com.google.GIDSignIn
+        if ns.domain == "com.google.GIDSignIn" {
+            if ns.code == -5 { return .googleSignInCancelled }
+            // -1 unknown, -2 keychain, -4 no auth in keychain, etc. — surface message
+            return .unknown(desc.isEmpty ? "Google Sign-In error" : desc)
+        }
+        // Firebase Auth: domain FIRAuthErrorDomain or AuthErrorDomain
+        if ns.domain == "FIRAuthErrorDomain" || ns.domain.hasSuffix("AuthErrorDomain") {
+            if ns.code == 17010 { return .googleSignInCancelled } // user cancelled
+            return .unknown(desc.isEmpty ? "Sign-in failed" : desc)
         }
         if ns.domain == CKError.errorDomain {
             switch CKError.Code(rawValue: ns.code) {
             case .notAuthenticated, .permissionFailure: return .authRequired
             case .networkUnavailable, .networkFailure: return .network("iCloud temporarily unavailable")
-            default: return .server(ns.localizedDescription)
+            default: return .server(desc)
             }
         }
         if ns.domain == "CloudKitSyncProvider" {
-            if ns.localizedDescription.contains("iCloud account") { return .iCloudNotAvailable }
-            if ns.localizedDescription.contains("temporarily unavailable") { return .network(ns.localizedDescription) }
-            return .unknown
+            if desc.contains("iCloud account") { return .iCloudNotAvailable }
+            if desc.contains("temporarily unavailable") { return .network(desc) }
+            return .unknown(desc)
         }
         if ns.domain == "FirebaseSyncProvider" || ns.domain == "FirebaseAuthService" {
-            if ns.localizedDescription.contains("Sign in") || ns.localizedDescription.contains("cancelled") {
-                return .authRequired
-            }
-            return .unknown
+            if desc.contains("Sign in") || desc.contains("cancelled") { return .authRequired }
+            return .unknown(desc)
         }
-        return .unknown
+        return .unknown(desc)
     }
 }

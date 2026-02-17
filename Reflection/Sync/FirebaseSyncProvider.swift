@@ -15,6 +15,7 @@ private let fieldDeletedAt = "deletedAt"
 
 /// Firebase Auth (Google) + Firestore sync. Path: /users/{uid}/entries/{entryId}.
 /// First sign-in: upload all local entries (migration), then incremental sync.
+@MainActor
 final class FirebaseSyncProvider: SyncProvider {
     private(set) var state: SyncState = .disabled
     private let store: JournalStore

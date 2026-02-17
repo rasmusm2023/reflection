@@ -11,6 +11,7 @@ private let fieldDeletedAt = "deletedAt"
 
 /// CloudKit private database sync. Uses default container and default zone.
 /// Incremental fetch: query Entry where updatedAt >= lastSyncedAt (or fetch all if first sync).
+@MainActor
 final class CloudKitSyncProvider: SyncProvider {
     private(set) var state: SyncState = .disabled
     private let store: JournalStore
@@ -32,13 +33,13 @@ final class CloudKitSyncProvider: SyncProvider {
             state = .error(.authRequired)
             throw NSError(domain: "CloudKitSyncProvider", code: -1, userInfo: [NSLocalizedDescriptionKey: "iCloud account required"])
         case .couldNotDetermine:
-            state = .error(.unknown)
+            state = .error(.unknown("Could not determine iCloud status"))
             throw NSError(domain: "CloudKitSyncProvider", code: -1, userInfo: [NSLocalizedDescriptionKey: "Could not determine iCloud status"])
         case .temporarilyUnavailable:
             state = .error(.network("iCloud temporarily unavailable"))
             throw NSError(domain: "CloudKitSyncProvider", code: -1, userInfo: [NSLocalizedDescriptionKey: "iCloud temporarily unavailable"])
         @unknown default:
-            state = .error(.unknown)
+            state = .error(.unknown("Unknown iCloud status"))
             throw NSError(domain: "CloudKitSyncProvider", code: -1, userInfo: [NSLocalizedDescriptionKey: "Unknown iCloud status"])
         }
     }

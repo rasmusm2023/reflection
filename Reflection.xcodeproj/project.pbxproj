@@ -27,9 +27,15 @@
 		A10000000000000000000046 /* CloudSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000047 /* CloudSettingsView.swift */; };
 		A10000000000000000000049 /* BackendError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004A /* BackendError.swift */; };
 		A1000000000000000000004B /* BackendModeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004C /* BackendModeManager.swift */; };
+		A1000000000000000000004E /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000004D /* GoogleService-Info.plist */; };
+		3A5000862F44F400009A5676 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3A5000812F44F400009A5676 /* FirebaseAuth */; };
+		3A5000872F44F400009A5676 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A5000822F44F400009A5676 /* FirebaseCore */; };
+		3A5000882F44F400009A5676 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 3A5000832F44F400009A5676 /* FirebaseFirestore */; };
+		3A5000892F44F400009A5676 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 3A5000842F44F400009A5676 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		3A50007F2F44F359009A5676 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A10000000000000000000002 /* ReflectionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -51,6 +57,7 @@
 		A10000000000000000000047 /* CloudSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSettingsView.swift; sourceTree = "<group>"; };
 		A1000000000000000000004A /* BackendError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendError.swift; sourceTree = "<group>"; };
 		A1000000000000000000004C /* BackendModeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackendModeManager.swift; sourceTree = "<group>"; };
+		A1000000000000000000004D /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -58,6 +65,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3A5000862F44F400009A5676 /* FirebaseAuth in Frameworks */,
+				3A5000872F44F400009A5676 /* FirebaseCore in Frameworks */,
+				3A5000882F44F400009A5676 /* FirebaseFirestore in Frameworks */,
+				3A5000892F44F400009A5676 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -69,12 +80,14 @@
 			children = (
 				A10000000000000000000016 /* Reflection */,
 				A10000000000000000000017 /* Products */,
+				A1000000000000000000004D /* GoogleService-Info.plist */,
 			);
 			sourceTree = "<group>";
 		};
 		A10000000000000000000016 /* Reflection */ = {
 			isa = PBXGroup;
 			children = (
+				3A50007F2F44F359009A5676 /* Info.plist */,
 				A10000000000000000000002 /* ReflectionApp.swift */,
 				A10000000000000000000004 /* ContentView.swift */,
 				A1000000000000000000000C /* Theme.swift */,
@@ -155,6 +168,12 @@
 			dependencies = (
 			);
 			name = Reflection;
+			packageProductDependencies = (
+				3A5000812F44F400009A5676 /* FirebaseAuth */,
+				3A5000822F44F400009A5676 /* FirebaseCore */,
+				3A5000832F44F400009A5676 /* FirebaseFirestore */,
+				3A5000842F44F400009A5676 /* GoogleSignIn */,
+			);
 			productName = Reflection;
 			productReference = A10000000000000000000013 /* Reflection.app */;
 			productType = "com.apple.product-type.application";
@@ -185,6 +204,7 @@
 			mainGroup = A10000000000000000000015;
 			packageReferences = (
 				3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				3A5000852F44F400009A5676 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			productRefGroup = A10000000000000000000017 /* Products */;
 			projectDirPath = "";
@@ -201,6 +221,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A10000000000000000000005 /* Assets.xcassets in Resources */,
+				A1000000000000000000004E /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -365,6 +386,8 @@
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Reflection/Info.plist;
+				INFOPLIST_KEY_CFBundleURLTypes = "{\n    CFBundleTypeRole = Editor;\n    CFBundleURLName = \"Google Sign-In\";\n    CFBundleURLSchemes =     (\n        \"com.googleusercontent.apps.com.googleusercontent.apps.1097856058485-c0dgciihgg8vrsap4j2nn4o0i76nqq32\"\n    );\n}";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -396,6 +419,8 @@
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Reflection/Info.plist;
+				INFOPLIST_KEY_CFBundleURLTypes = "{\n    CFBundleTypeRole = Editor;\n    CFBundleURLName = \"Google Sign-In\";\n    CFBundleURLSchemes =     (\n        \"com.googleusercontent.apps.com.googleusercontent.apps.1097856058485-c0dgciihgg8vrsap4j2nn4o0i76nqq32\"\n    );\n}";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -448,7 +473,38 @@
 				minimumVersion = 12.9.0;
 			};
 		};
+		3A5000852F44F400009A5676 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3A5000812F44F400009A5676 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3A5000822F44F400009A5676 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		3A5000832F44F400009A5676 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A50007D2F43C472009A5676 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		3A5000842F44F400009A5676 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3A5000852F44F400009A5676 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A10000000000000000000027 /* Project object */;
 }

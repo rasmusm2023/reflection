@@ -2,6 +2,7 @@ import Foundation
 
 #if canImport(FirebaseAuth) && canImport(GoogleSignIn)
 import FirebaseAuth
+import FirebaseCore
 import GoogleSignIn
 import UIKit
 #endif
@@ -28,14 +29,22 @@ final class FirebaseAuthService {
         #endif
     }
 
-    /// Presents Google sign-in. Call from main actor. Requires key window and root VC.
+    /// Presents Google sign-in. Call from main actor. Presents from topmost VC (e.g. when Settings is in a sheet).
+    @MainActor
     func signInWithGoogle() async throws {
         #if canImport(FirebaseAuth) && canImport(GoogleSignIn)
-        guard let windowScene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
-              let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+        if GIDSignIn.sharedInstance.configuration == nil {
+            let clientID = FirebaseApp.app()?.options.clientID ?? Self.clientIDFromPlist()
+            if let clientID {
+                GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
+            } else {
+                throw NSError(domain: "FirebaseAuthService", code: -1, userInfo: [NSLocalizedDescriptionKey: "Google Sign-In not configured. In Firebase Console, enable Google sign-in and download GoogleService-Info.plist (with CLIENT_ID). In Xcode, add a URL Type with scheme = REVERSED_CLIENT_ID from that plist."])
+            }
+        }
+        guard let presentingVC = await Self.topmostViewController() else {
             throw NSError(domain: "FirebaseAuthService", code: -1, userInfo: [NSLocalizedDescriptionKey: "No window for sign-in"])
         }
-        let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: rootVC)
+        let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presentingVC)
         guard let idToken = result.user.idToken?.tokenString else {
             throw NSError(domain: "FirebaseAuthService", code: -1, userInfo: [NSLocalizedDescriptionKey: "No ID token"])
         }
@@ -52,4 +61,26 @@ final class FirebaseAuthService {
         GIDSignIn.sharedInstance.signOut()
         #endif
     }
+
+    #if canImport(FirebaseAuth) && canImport(GoogleSignIn)
+    @MainActor
+    private static func clientIDFromPlist() -> String? {
+        guard let url = Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist"),
+              let dict = NSDictionary(contentsOf: url) as? [String: Any] else { return nil }
+        return dict["CLIENT_ID"] as? String
+    }
+
+    @MainActor
+    private static func topmostViewController() async -> UIViewController? {
+        guard let windowScene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
+              let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+            return nil
+        }
+        var top = rootVC
+        while let presented = top.presentedViewController {
+            top = presented
+        }
+        return top
+    }
+    #endif
 }
